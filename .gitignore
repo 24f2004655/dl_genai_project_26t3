@@ -5,6 +5,10 @@ dataset/
 *.png
 *.zip
 
+# Local scratch/intermediate test folders (at root level only)
+/test_run_1/
+/test_run_2/
+
 # PyTorch Weights (Large binary files > 30MB-98MB)
 *.pth
 *.pt
