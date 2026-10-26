@@ -1,11 +1,12 @@
 # SurfaceGuard AI: Industrial Surface Anomaly Segmentation
-**Deep Learning & Generative AI Project (T3 2026)**  
+**Deep Learning & Generative AI Project [BSDA2001P] (T3 2026)**  
 *Diploma Level of BS in Data Science and Applications, IIT Madras*
 
 - **Student ID / Roll No:** `24f2004655`
 - **Kaggle Competition:** [Industrial Surface Defect Detection](https://www.kaggle.com/competitions/industrial-surface-defect-detection)
-- **Kaggle Final Leaderboard Score:** **`0.66764`** *(Passing Cutoff: 0.65)*
+- **Kaggle Final Leaderboard Score:** **`0.66764`** *(Academic Passing Cutoff: 0.65)*
 - **Weights & Biases (W&B) Project:** [W&B Dashboard](https://forge.coreweave.com/wandb/vaikunth-indian-institute-of-technology-madras/24f2004655-t32026)
+- **GitHub Repository:** [https://github.com/24f2004655/dl_genai_project_26t3](https://github.com/24f2004655/dl_genai_project_26t3)
 
 ---
 
@@ -38,30 +39,50 @@ To fulfill the project requirements, three distinct architectures were implement
 
 ---
 
-## 3. Pipeline Highlights
+## 3. Repository Structure
 
-1. **Aspect-Ratio Preservation**: Input industrial strip images are $800 \times 128$. Both dimensions are multiples of 32, allowing standard 5-stage encoder-decoder downsampling/upsampling without distortive resizing or padding.
-2. **Multi-Label Stratified Splitting**: Solved the extreme class imbalance (`defect_b` only accounts for 2.7% of samples) by stratifying on 4-bit binary presence vectors `[has_a, has_b, has_c, has_d]`.
-3. **Loss Function**: Hybrid **BCEWithLogits + Soft Dice Loss** ($0.5 \times \text{BCE} + 0.5 \times \text{Dice}$) to mitigate extreme foreground-background imbalance (>90% clean pixels).
-4. **Post-Processing (Area Filtering)**: Connected-component noise removal with a minimum threshold of 150 pixels, eliminating false-alarm artifacts and maximizing the 30% False-Positive/Empty-Accuracy score components.
-5. **Optimization**: AdamW optimizer with Cosine Annealing learning rate schedule, mixed-precision (PyTorch AMP `autocast`), and gradient scaling.
+Aligned with the official course template (`Photon-08/dl-genai-project-sample-repo`):
+
+```text
+dl_genai_project_26t3/
+│
+├── notebooks/
+│   ├── milestone-1.ipynb          # Milestone 1: EDA, data understanding & RLE decoding
+│   ├── milestone-2.ipynb          # Milestone 2: Baseline scratch U-Net & first submission
+│   ├── milestone-3.ipynb          # Milestone 3: Transfer learning, DeepLabV3+ & ensembling
+│   └── final_notebook.ipynb       # Complete end-to-end working pipeline
+│
+├── src/
+│   ├── dataset.py                 # Multi-label stratified split, PyTorch Dataset, Albumentations
+│   ├── models.py                  # Scratch U-Net, ResNet-34 U-Net, DeepLabV3+ EffNet, BCEDiceLoss
+│   ├── train.py                   # PyTorch AMP training and streaming validation loop
+│   ├── inference.py               # Test inference and multi-model ensemble RLE submission generator
+│   └── utils.py                   # RLE decoding/encoding, reproducibility seeds, competition metric
+│
+├── scripts/
+│   └── sync_wandb.py              # Automated W&B logger for all 3 models
+│
+├── reports/
+│   └── .gitkeep                   # Milestone and final technical reports
+│
+├── models/
+│   └── .gitkeep                   # Local directory for checkpoint weights (*.pth excluded from git)
+│
+├── requirements.txt               # Dependencies
+├── .gitignore                     # Excludes large dataset (8GB+) and weights
+└── README.md                      # Project documentation
+```
 
 ---
 
-## 4. Repository Structure
+## 4. Branching Strategy (Mandatory Course Requirement)
 
-```text
-├── README.md                                  # Project overview and documentation
-├── .gitignore                                 # Excludes dataset and large weights
-├── dl-24f2004655-notebook-t32026.ipynb         # EDA and preliminary notebook
-├── test_run_2/
-│   ├── dl-24f2004655-notebook-t32026_test_run_2.ipynb # Full end-to-end Kaggle training notebook
-│   ├── submission_test_2_model-1.csv          # Predictions from Scratch U-Net
-│   ├── submission_test_2_model-2.csv          # Predictions from Pretrained ResNet-34 U-Net
-│   ├── submission_test_2_model-3.csv          # Predictions from DeepLabV3+
-│   └── submission_test_2_ensemble.csv         # Final submission exceeding 0.65
-└── DG_DL_GenAI_Project_Guidelines_Useful_info.md
-```
+Per the course repository guidelines, milestone-specific branches are preserved:
+
+- **`milestone-1`**: Milestone 1 EDA, dataset distribution, and RLE analysis.
+- **`milestone-2`**: Milestone 2 segmentation pipeline and baseline Scratch U-Net (`LB: 0.5438`).
+- **`milestone-3`**: Milestone 3 transfer learning, DeepLabV3+ EffNet, and ensemble (`LB: 0.6676`).
+- **`main`**: Full stable production codebase merging all milestones.
 
 ---
 
