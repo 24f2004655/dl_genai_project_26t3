@@ -46,6 +46,14 @@ Aligned with the official course template (`Photon-08/dl-genai-project-sample-re
 ```text
 dl_genai_project_26t3/
 │
+├── experiments/
+│   └── test_run_1/                # First official pipeline run (Score: 0.66764)
+│       ├── notebook_test_run_1.ipynb
+│       ├── submission_model1_scratch.csv   (LB: 0.54378)
+│       ├── submission_model2_resnet34.csv  (LB: 0.60428)
+│       ├── submission_model3_deeplabv3p.csv (LB: 0.64784)
+│       └── submission_ensemble.csv         (LB: 0.66764)
+│
 ├── notebooks/
 │   ├── milestone-1.ipynb          # Milestone 1: EDA, data understanding & RLE decoding
 │   ├── milestone-2.ipynb          # Milestone 2: Baseline scratch U-Net & first submission
