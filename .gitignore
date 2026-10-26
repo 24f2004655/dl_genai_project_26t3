@@ -1,0 +1,26 @@
+# Dataset (Large files: 8GB+)
+dataset/
+*.jpg
+*.jpeg
+*.png
+*.zip
+
+# PyTorch Weights (Large binary files > 30MB-98MB)
+*.pth
+*.pt
+*.onnx
+
+# Python & Environment
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+venv/
+env/
+.env
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
