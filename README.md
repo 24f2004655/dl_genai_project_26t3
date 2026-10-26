@@ -41,56 +41,20 @@ To fulfill the project requirements, three distinct architectures were implement
 
 ## 3. Repository Structure
 
-Aligned with the official course template (`Photon-08/dl-genai-project-sample-repo`):
-
 ```text
 dl_genai_project_26t3/
 │
 ├── experiments/
-│   └── test_run_1/                # First official pipeline run (Score: 0.66764)
-│       ├── notebook_test_run_1.ipynb
+│   └── test_run_1/                     # First official pipeline run (Score: 0.66764)
+│       ├── notebook_test_run_1.ipynb   # Complete Kaggle notebook with all outputs
 │       ├── submission_model1_scratch.csv   (LB: 0.54378)
 │       ├── submission_model2_resnet34.csv  (LB: 0.60428)
 │       ├── submission_model3_deeplabv3p.csv (LB: 0.64784)
 │       └── submission_ensemble.csv         (LB: 0.66764)
 │
-├── notebooks/
-│   ├── milestone-1.ipynb          # Milestone 1: EDA, data understanding & RLE decoding
-│   ├── milestone-2.ipynb          # Milestone 2: Baseline scratch U-Net & first submission
-│   ├── milestone-3.ipynb          # Milestone 3: Transfer learning, DeepLabV3+ & ensembling
-│   └── final_notebook.ipynb       # Complete end-to-end working pipeline
-│
-├── src/
-│   ├── dataset.py                 # Multi-label stratified split, PyTorch Dataset, Albumentations
-│   ├── models.py                  # Scratch U-Net, ResNet-34 U-Net, DeepLabV3+ EffNet, BCEDiceLoss
-│   ├── train.py                   # PyTorch AMP training and streaming validation loop
-│   ├── inference.py               # Test inference and multi-model ensemble RLE submission generator
-│   └── utils.py                   # RLE decoding/encoding, reproducibility seeds, competition metric
-│
-├── scripts/
-│   └── sync_wandb.py              # Automated W&B logger for all 3 models
-│
-├── reports/
-│   └── .gitkeep                   # Milestone and final technical reports
-│
-├── models/
-│   └── .gitkeep                   # Local directory for checkpoint weights (*.pth excluded from git)
-│
-├── requirements.txt               # Dependencies
-├── .gitignore                     # Excludes large dataset (8GB+) and weights
-└── README.md                      # Project documentation
+├── .gitignore                          # Excludes datasets and large weights
+└── README.md                           # Project documentation
 ```
-
----
-
-## 4. Branching Strategy (Mandatory Course Requirement)
-
-Per the course repository guidelines, milestone-specific branches are preserved:
-
-- **`milestone-1`**: Milestone 1 EDA, dataset distribution, and RLE analysis.
-- **`milestone-2`**: Milestone 2 segmentation pipeline and baseline Scratch U-Net (`LB: 0.5438`).
-- **`milestone-3`**: Milestone 3 transfer learning, DeepLabV3+ EffNet, and ensemble (`LB: 0.6676`).
-- **`main`**: Full stable production codebase merging all milestones.
 
 ---
 

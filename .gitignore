@@ -5,11 +5,23 @@ dataset/
 *.png
 *.zip
 
-# Local scratch/intermediate test folders (at root level only)
+# Local folders
 /test_run_1/
 /test_run_2/
+/src/
+/notebooks/
+/reports/
+/models/
+/scripts/
+/requirements.txt
+pipeline_cells.py
+download_train.py
+*.ipynb
+!experiments/**/*.ipynb
+DG_DL_GenAI_Project_Guidelines_Useful_info.md
+README -SurfaceGuard AI Industrial Surface Anomaly Segmentation  Kaggle.md
 
-# PyTorch Weights (Large binary files > 30MB-98MB)
+# PyTorch Weights
 *.pth
 *.pt
 *.onnx
