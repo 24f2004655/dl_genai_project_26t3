@@ -26,8 +26,9 @@ $$\text{Score} = 0.70 \times \text{ForegroundDice} + 0.20 \times \text{FalsePosi
 
 ## 2. Models & Experimental Results
 
-To fulfill the project requirements, three distinct architectures were implemented, trained, and benchmarked:
+To fulfill the project requirements, multiple distinct architectures and input representations were benchmarked across two primary experiment runs:
 
+### Experiment Run 1 (`test_run_1`) — 3-Channel RGB Baseline
 | Model | Architecture | Backbone / Paradigm | Parameters | Val Score | Kaggle Public LB |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Model 1** | U-Net (From Scratch) | Custom DoubleConv + MaxPool/TransConv | ~7.8M | `0.5100` | **`0.54378`** |
@@ -35,7 +36,14 @@ To fulfill the project requirements, three distinct architectures were implement
 | **Model 3** | DeepLabV3+ | Dilated ASPP + EfficientNet-b2 | ~11.2M | `0.6674` | **`0.64784`** |
 | **Ensemble** | **Model 2 + Model 3** | **Multi-Paradigm Probability Blend** | — | — | **`0.66764`** |
 
-> **Result:** The ensemble model achieves **0.66764**, comfortably exceeding the academic passing cutoff of **0.65**.
+### Experiment Run 2 (`test_run_2`) — 1-Channel Grayscale Adaptation
+| Model | Architecture | Backbone / Paradigm | Parameters | Val Score | Kaggle Public LB |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Model 2 (1-Ch)** | U-Net (Pretrained) | 1-Channel ResNet-34 Encoder | ~24.4M | `0.6097` | **`0.59960`** |
+| **Model 3 (1-Ch)** | DeepLabV3+ | 1-Channel EfficientNet-b2 | ~11.2M | `0.6700` | — |
+| **Ensemble (1-Ch)**| **Model 2 + Model 3** | **1-Channel Blended Ensemble** | — | — | **`0.66663`** |
+
+> **Result:** Both ensemble pipelines comfortably exceed the academic passing cutoff of **0.65**. The 1-channel pipeline reduced image memory by **66.7%** and doubled batch-size throughput while matching 3-channel accuracy.
 
 ---
 
@@ -45,12 +53,18 @@ To fulfill the project requirements, three distinct architectures were implement
 dl_genai_project_26t3/
 │
 ├── experiments/
-│   └── test_run_1/                     # First official pipeline run (Score: 0.66764)
-│       ├── notebook_test_run_1.ipynb   # Complete Kaggle notebook with all outputs
-│       ├── submission_model1_scratch.csv   (LB: 0.54378)
-│       ├── submission_model2_resnet34.csv  (LB: 0.60428)
-│       ├── submission_model3_deeplabv3p.csv (LB: 0.64784)
-│       └── submission_ensemble.csv         (LB: 0.66764)
+│   ├── test_run_1/                     # 3-Channel RGB Baseline (Score: 0.66764)
+│   │   ├── notebook_test_run_1.ipynb   # Complete Kaggle notebook with all outputs
+│   │   ├── submission_model1_scratch.csv   (LB: 0.54378)
+│   │   ├── submission_model2_resnet34.csv  (LB: 0.60428)
+│   │   ├── submission_model3_deeplabv3p.csv (LB: 0.64784)
+│   │   └── submission_ensemble.csv         (LB: 0.66764)
+│   │
+│   └── test_run_2/                     # 1-Channel Grayscale Adaptation (Score: 0.66663)
+│       ├── notebook_test_run_2.ipynb   # End-to-end 1-channel notebook with all outputs
+│       ├── submission_test_2_model_1ch.csv      (LB: 0.59960)
+│       ├── submission_test_2_model3_1ch.csv     (Single model submission)
+│       └── submission_test_2_ensemble_1ch.csv   (LB: 0.66663)
 │
 ├── .gitignore                          # Excludes datasets and large weights
 └── README.md                           # Project documentation
