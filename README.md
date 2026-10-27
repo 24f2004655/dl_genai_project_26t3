@@ -43,7 +43,12 @@ To fulfill the project requirements, multiple distinct architectures and input r
 | **Model 3 (1-Ch)** | DeepLabV3+ | 1-Channel EfficientNet-b2 | ~11.2M | `0.6700` | — |
 | **Ensemble (1-Ch)**| **Model 2 + Model 3** | **1-Channel Blended Ensemble** | — | — | **`0.66663`** |
 
-> **Result:** Both ensemble pipelines comfortably exceed the academic passing cutoff of **0.65**. The 1-channel pipeline reduced image memory by **66.7%** and doubled batch-size throughput while matching 3-channel accuracy.
+### Experiment Run 3 (`test_run_3`) — Post-Processing & Test-Time Augmentation
+| Model | Architecture | Backbone / Paradigm | Post-Processing | Kaggle Public LB |
+| :--- | :--- | :--- | :--- | :--- |
+| **Ensemble + TTA** | **Model 2 + Model 3** | **1-Ch Blend (ResNet-34 + DeepLab)** | **Horizontal Flip TTA + Per-Defect Thresholds** | **`0.67119`** |
+
+> **Result:** All ensemble pipelines comfortably exceed the academic passing cutoff of **0.65**. The 1-channel pipeline reduced memory by **66.7%**, while TTA and threshold tuning pushed the score to **0.67119**.
 
 ---
 
@@ -60,11 +65,15 @@ dl_genai_project_26t3/
 │   │   ├── submission_model3_deeplabv3p.csv (LB: 0.64784)
 │   │   └── submission_ensemble.csv         (LB: 0.66764)
 │   │
-│   └── test_run_2/                     # 1-Channel Grayscale Adaptation (Score: 0.66663)
-│       ├── notebook_test_run_2.ipynb   # End-to-end 1-channel notebook with all outputs
-│       ├── submission_test_2_model_1ch.csv      (LB: 0.59960)
-│       ├── submission_test_2_model3_1ch.csv     (Single model submission)
-│       └── submission_test_2_ensemble_1ch.csv   (LB: 0.66663)
+│   ├── test_run_2/                     # 1-Channel Grayscale Adaptation (Score: 0.66663)
+│   │   ├── notebook_test_run_2.ipynb   # End-to-end 1-channel notebook with all outputs
+│   │   ├── submission_test_2_model_1ch.csv      (LB: 0.59960)
+│   │   ├── submission_test_2_model3_1ch.csv     (Single model submission)
+│   │   └── submission_test_2_ensemble_1ch.csv   (LB: 0.66663)
+│   │
+│   └── test_run_3/                     # TTA + Per-Defect Thresholds & Clean Pipeline
+│       ├── notebook_test_run_3.ipynb   # Clean end-to-end 20-30 epochs training notebook
+│       └── submission_test_3_tta_postprocess.csv (LB: 0.67119)
 │
 ├── .gitignore                          # Excludes datasets and large weights
 └── README.md                           # Project documentation
